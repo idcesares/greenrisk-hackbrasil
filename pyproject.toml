@@ -1,0 +1,30 @@
+[project]
+name = "greenrisk-triagem"
+version = "0.1.0"
+description = "Do documento à fila de investigação: triagem climática com o GreenRisk"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "packaging",  # exigido pelo scikit-fuzzy, que não o declara
+    "greenrisk @ git+https://github.com/idcesares/GreenRisk@333ad54853550c0e83bcb6cb63a02a48004e9809",
+]
+
+[project.optional-dependencies]
+texto = [
+    "greenrisk[models] @ git+https://github.com/idcesares/GreenRisk@333ad54853550c0e83bcb6cb63a02a48004e9809",
+]
+
+[project.scripts]
+greenrisk-triagem = "greenrisk_triagem.cli:main"
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["greenrisk_triagem"]
+package-dir = { "" = "instrumento" }
+
+[tool.setuptools.package-data]
+greenrisk_triagem = ["*.html", "*.txt", "*.csv"]

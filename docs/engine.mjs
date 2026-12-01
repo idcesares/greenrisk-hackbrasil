@@ -31,7 +31,3 @@ export function score(inputs){
   }
   return {value:Math.round(moment/area*100)/100,trace};
 }
-export const cases=[
-  {title:'Promessa vaga',quote:'Vamos zerar nossas emissões e liderar a transição verde.',inputs:[.08,.93,.76,.95],review:'Peça ano-base, prazo, escopos cobertos e plano de redução.'},
-  {title:'Meta com referência',quote:'Até 2030, reduziremos em 45% as emissões dos escopos 1 e 2 ante 2022. A série comparável consta na Tabela 4 do inventário.',inputs:[.95,.93,.22,.13],review:'Confira se a referência existe, quais escopos foram excluídos e se a série é comparável.'}
-];

@@ -1,7 +1,56 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Instrumento explicável de triagem de divulgações climáticas."><title>GreenRisk | Triagem climática</title><link rel="stylesheet" href="./style.css"></head><body><main>
-<header><div class="eyebrow"><span>GREENRISK / LAB</span><span>DEMONSTRAÇÃO</span></div><h1>Quais alegações<br>merecem revisão?</h1><p>Compare duas divulgações climáticas e veja as regras que explicam a pontuação de cada uma.</p></header>
-<div class="note"><strong>Como ler a demo.</strong> Os textos e os sinais são fictícios e foram definidos para ilustrar o instrumento. O motor calcula os escores no navegador; o ClimateBERT não é executado aqui.</div>
-<section class="cards" aria-label="Comparação de dois casos" id="cases"></section>
-<section class="result" aria-labelledby="title"><div class="result-copy"><div class="eyebrow">TRILHA DE DECISÃO</div><h2 id="title"></h2><p id="review"></p><div class="lab"><label for="specificity">Teste de sensibilidade: especificidade</label><div><input id="specificity" type="range" min="0" max="1" step="0.01"><output id="live-score" for="specificity" aria-live="polite"></output></div><small>Altera o sinal manualmente, sem reclassificar o texto.</small></div></div><div class="signals" id="signals"></div><div class="rules" id="rules"></div></section>
-<footer><p>O escore orienta revisão humana. Não confirma greenwashing nem verifica se uma alegação é verdadeira.</p><a href="https://github.com/idcesares/GreenRisk/tree/333ad54853550c0e83bcb6cb63a02a48004e9809">Método e código originais</a><a href="./LICENSE-GreenRisk.txt">Licença do motor</a><a href="./demo.mp4">Vídeo demonstrativo</a></footer>
-<noscript>Ative o JavaScript para calcular a pontuação e inspecionar as regras.</noscript></main><script type="module" src="./ui.mjs"></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GreenRisk: promessa ou prova?</title>
+<meta name="description" content="Uma investigação interativa: leia trechos climáticos reais, decida o que checar primeiro e leve o alerta até uma decisão.">
+<meta name="theme-color" content="#0c2f27">
+<link rel="preload" href="./fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="bar">
+  <button class="brand" type="button" data-go="capa">GreenRisk</button>
+  <nav id="chapters" aria-label="Capítulos"></nav>
+  <button class="inside" type="button" id="open-inside">Por dentro</button>
+</header>
+<main id="stage" tabindex="-1"></main>
+<footer class="ctl">
+  <button type="button" class="alt" id="prev">Voltar</button>
+  <span id="count"></span>
+  <button type="button" id="next">Continuar</button>
+</footer>
+
+<dialog id="inside" aria-labelledby="in-t">
+  <div class="in-head"><h2 id="in-t">Por dentro do GreenRisk</h2><button type="button" class="alt" id="close-inside">Fechar</button></div>
+  <h3>Como o escore nasce</h3>
+  <p>Cinco classificadores ClimateBERT leem o parágrafo: um confirma que o tema é clima e quatro medem especificidade, compromisso, tom de oportunidade e net zero. Uma base fixa de 17 regras combina esses sinais por lógica fuzzy de Mamdani. Nada é ajustado depois.</p>
+  <p>As regras rodam aqui, no navegador. O ClimateBERT não: os sinais dos trechos vêm da execução registrada no projeto de pesquisa, sobre os textos originais em inglês. Os classificadores são redes neurais. O que se inspeciona por inteiro é a camada de regras.</p>
+  <h3>As regras que pesaram em cada trecho</h3>
+  <div id="in-rules"></div>
+  <h3>O que já sabemos</h3>
+  <ul>
+    <li><b>AUC de 0,867</b> ao comparar 5 trechos no escopo com 6 de referência. Amostra pequena: indício, não prova. Com corte em 50, sinaliza 3 de 5 e deixa 5 de 6 referências abaixo.</li>
+    <li><b>Correlação de 0,602</b> com uma medida de discurso vago em 1.009 parágrafos. As duas compartilham um classificador, então a validação não é independente.</li>
+    <li><b>1.024 escores publicados</b> reproduzidos pelo motor desta demo, com diferença de até 0,02 ponto.</li>
+  </ul>
+  <h3>Os 15 casos, acertos e erros</h3>
+  <div id="strip"></div>
+  <h3>Limites</h3>
+  <ul>
+    <li>Não verifica fatos e não detecta omissões. Um texto falso, mas detalhado, pode ter escore baixo.</li>
+    <li>Só foi avaliado em inglês. As traduções e as marcas coloridas desta demo são editoriais.</li>
+    <li>No mapa do desafio, os outros dois sinais ficam fixos nos valores do trecho da DWS.</li>
+    <li>O escore vale para um trecho, não para a empresa. Não é parecer nem prova de fraude.</li>
+    <li>As etapas de decisão são uma proposta desta demo. O artigo avalia o escore.</li>
+  </ul>
+  <h3>Use no seu documento</h3>
+  <p>O instrumento em Python lê um documento em inglês, roda os classificadores e as regras do GreenRisk e devolve uma fila de investigação com perguntas e registro de decisão. <a href="./exemplo/relatorio.html">Veja um relatório gerado</a>, com texto fictício, ou <a href="https://github.com/idcesares/greenrisk-hackbrasil#use-no-seu-documento">instale</a>.</p>
+  <h3>Fontes e código</h3>
+  <p class="links"><a href="https://github.com/idcesares/greenrisk-hackbrasil">Código da demo</a><a href="https://github.com/idcesares/GreenRisk/tree/333ad54853550c0e83bcb6cb63a02a48004e9809">Projeto de pesquisa</a><a href="https://doi.org/10.5281/zenodo.21122389">DOI</a><a href="https://environment.ec.europa.eu/topics/circular-economy/green-claims_en">Comissão Europeia</a><a href="./LICENSE-GreenRisk.txt">Licença</a></p>
+</dialog>
+<noscript><p style="padding:24px">Ative o JavaScript para jogar.</p></noscript>
+<script type="module" src="./ui.mjs"></script>
+</body>
+</html>

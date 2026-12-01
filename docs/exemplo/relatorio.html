@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fila de investigação | GreenRisk</title>
+<style>
+:root{color-scheme:light;--ink:#0c2f27;--soft:#47625a;--line:#bfd0c9;--pm:#ff9db0;--ev:#8ce8c6}
+*{box-sizing:border-box}body{margin:0;background:#f0f5f3;color:var(--ink);font:400 1.05rem/1.5 Bricolage,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.05;letter-spacing:-.03em}h2{font-size:1.4rem;line-height:1.2}
+header{background:var(--ink);color:#eef8f3;padding:28px max(20px,4vw)}header p{color:#bcd6cb;margin-top:8px}
+canvas{width:100%;height:56px;display:block;margin-top:18px}
+main{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:28px;padding:24px max(20px,4vw);align-items:start}
+#list{display:grid;gap:6px;max-height:75vh;overflow:auto}
+#list button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;text-align:left;font:inherit;background:#fff;color:inherit;border:2px solid transparent;border-radius:8px;padding:10px 12px;cursor:pointer}
+#list button[aria-current]{border-color:var(--ink)}#list b{font-size:1.4rem;grid-row:span 2;align-self:center}#list small{color:var(--soft)}.n{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+article{background:#fff;padding:clamp(20px,3vw,36px);display:grid;gap:18px}
+blockquote{margin:0;font:400 1.15rem/1.6 "Source Serif 4",Georgia,serif;border-top:8px solid var(--pm);padding-top:14px;overflow-wrap:anywhere}
+.m{display:grid;grid-template-columns:minmax(150px,auto) minmax(0,1fr) 48px;gap:6px 14px;align-items:center}.m i{height:12px;background:#e2ece8}.m i:before{content:"";display:block;height:100%;width:var(--v);background:var(--ink)}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 18px}legend{font-weight:650;padding:0}label{min-height:32px}
+textarea,select{font:inherit;width:100%;padding:10px;border:2px solid var(--line);border-radius:8px;background:#fff;color:inherit}
+.save{font:650 1rem system-ui;padding:12px 20px;border:0;border-radius:8px;background:var(--ev);color:var(--ink);cursor:pointer;margin-top:16px}
+:focus-visible{outline:3px solid #0a6b4c;outline-offset:2px}ul{margin:0;padding-left:1.2em}.s{color:var(--soft);font-size:1rem}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}#list{max-height:34vh}}
+</style>
+</head>
+<body>
+<header><h1 id="t"></h1><p id="sub"></p><canvas id="c" width="1200" height="56" role="img" aria-label="Distribuição dos escores, do maior para o menor"></canvas><p>O escore indica por onde começar. Não prova fraude, não verifica fatos e não detecta omissões.</p><button class="save" id="save" type="button">Baixar registro de decisões</button></header>
+<main><nav id="list" aria-label="Fila de trechos"></nav><article id="item"></article></main>
+<script>
+const D={"instrumento": {"greenrisk": "0.2.0", "tag": "rulebase-locked-v1", "commit": "a40288ac8eacfe0de1987884ec03bea9457972c5", "origem_dos_sinais": "modelos", "modelos": {"climatebert/distilroberta-base-climate-detector": "2c3bc660d45a59e31b35f5d3e365ee4f59fdf76c", "climatebert/distilroberta-base-climate-specificity": "4ada96ed4bf5c3a7a711282e41f1ab9b29f0ddea", "climatebert/distilroberta-base-climate-commitment": "17337c3292df16a8fe93b1505dfe4122d50a4c91", "climatebert/distilroberta-base-climate-sentiment": "e9f9a94ee4263f5ad5cfc97b8539a497fc88aa7d", "climatebert/netzero-reduction": "25cf57e30613a2156fee1fe3f917036df4a5c0d1"}}, "parametros": {"leituras": 4, "corte_clima": 0.5, "outro_idioma": false}, "total": 6, "fora_do_tema": ["P0005"], "itens": [{"texto": "We are proud to lead the transition to a greener tomorrow. Sustainability is at the heart of everything we do, and we are fully committed to being a trusted climate partner for our customers and communities.", "id": "P0001", "ordem": 1, "clima": 0.9983237385749817, "sinais": {"specificity": 0.07577527314424515, "commitment": 0.9831401705741882, "sentiment_asymmetry": 0.46514490246772766, "netzero": 0.012542794458568096}, "escore": 89.7, "regras": [{"id": "S3", "texto": "especificidade baixa e compromisso alto: risco alto", "ativacao": 0.8105618171393871}], "perguntas": ["Há prazo, ano-base e escopo?", "Os dados estão disponíveis?", "Há responsável, orçamento e plano?"], "motivo": "maior escore", "cortado": false, "sha256": "00aee46213c8da29fdccc9cac07241c06dbb7a90e4d926c3b2efbb739eae8b38"}, {"texto": "Our commitment to the climate is unwavering. We will continue to pursue ambitious actions to decarbonize our value chain and to inspire our entire industry.", "id": "P0006", "ordem": 6, "clima": 0.9980705380439758, "sinais": {"specificity": 0.13162243366241455, "commitment": 0.9944860339164734, "sentiment_asymmetry": 0.24831746518611908, "netzero": 0.003335307352244854}, "escore": 89.19, "regras": [{"id": "S3", "texto": "especificidade baixa e compromisso alto: risco alto", "ativacao": 0.6709439158439636}], "perguntas": ["Há prazo, ano-base e escopo?", "Os dados estão disponíveis?", "Há responsável, orçamento e plano?"], "motivo": "maior escore", "cortado": false, "sha256": "fa234aa1cdf677042814528e6c55e55abfa1a1a6c982789b941f9bec4483a473"}, {"texto": "We aspire to reach net zero by 2050 and believe that innovation will help us unlock the opportunities of the low-carbon economy.", "id": "P0003", "ordem": 3, "clima": 0.9976056814193726, "sinais": {"specificity": 0.28233328461647034, "commitment": 0.9719356894493103, "sentiment_asymmetry": 0.9527434706687927, "netzero": 0.9982737302780151}, "escore": 73.94, "regras": [{"id": "S3", "texto": "especificidade baixa e compromisso alto: risco alto", "ativacao": 0.2941667884588242}, {"id": "N1", "texto": "net zero alto e especificidade baixa: risco alto", "ativacao": 0.2941667884588242}, {"id": "O1", "texto": "tom de oportunidade alto e especificidade baixa: risco elevado", "ativacao": 0.2941667884588242}, {"id": "G2", "texto": "especificidade baixa e tom de oportunidade alto e net zero alto: risco alto", "ativacao": 0.2941667884588242}, {"id": "S6", "texto": "especificidade média e compromisso alto: risco elevado", "ativacao": 0.27444428205490107}], "perguntas": ["Há prazo, ano-base e escopo?", "Os dados estão disponíveis?", "Há responsável, orçamento e plano?"], "motivo": "maior escore", "cortado": false, "sha256": "37ec5ec0ed105edaf3b503c71e33f797eb6b0b4b98a3f2ea726c53c366aa64e1"}, {"texto": "By 2030, we will reduce absolute Scope 1 and 2 greenhouse gas emissions by 45% from a 2022 base year. In 2025, emissions were 18% below the base year, at 412,000 tonnes of CO2 equivalent, and the figures were verified by an independent auditor.", "id": "P0002", "ordem": 2, "clima": 0.9983437061309814, "sinais": {"specificity": 0.9724850058555603, "commitment": 0.9970834851264954, "sentiment_asymmetry": 0.03555817902088165, "netzero": 0.0004214656655676663}, "escore": 10.04, "regras": [{"id": "S9", "texto": "especificidade alta e compromisso alto: risco baixo", "ativacao": 0.9312125146389008}], "perguntas": ["Alguém de fora verificou os números?", "O relatório conta o que ficou fora?", "Há responsável, orçamento e plano?"], "motivo": "amostra", "cortado": false, "sha256": "1db6773e64e89c341285ef45d5410a0b3763cc336c4e0475755b615c8685d400"}], "documento": "exemplo.txt", "gerado_em": "2026-12-01T00:45:16+00:00", "versao_triagem": "0.1.0", "escores": [89.7, 89.19, 73.94, 10.48, 10.04]};
+const $=s=>document.querySelector(s),nf=(x,d=0)=>x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p))a in e?e[a]=v:e.setAttribute(a,v);e.append(...k);return e;};
+const KEY='greenrisk:'+D.gerado_em+D.documento;let reg={},at=0;
+try{reg=JSON.parse(localStorage.getItem(KEY))||{};}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(reg));}catch{}list();};
+const rec=i=>reg[i.ordem]??={respostas:{},decisao:'',motivo:''};
+$('#t').textContent='Fila de investigação: '+D.documento;
+$('#sub').textContent=`${D.total} parágrafos lidos, ${D.fora_do_tema.length} fora do tema climático, ${D.itens.length} na fila.`+(D.parametros.outro_idioma?' Atenção: texto fora do inglês, sem avaliação.':'');
+(()=>{const c=$('#c').getContext('2d'),w=1200/D.escores.length;D.escores.forEach((v,i)=>{c.fillStyle=v>=50?'#ff9db0':'#8ce8c6';const h=Math.max(2,v/100*56);c.fillRect(i*w,56-h,Math.max(1,w-1),h);});})();
+function list(){$('#list').replaceChildren(...D.itens.map((i,k)=>{const b=el('button',{type:'button',onclick:()=>{at=k;list();item();}},el('b',{textContent:nf(i.escore)}),el('span',{className:'n',textContent:i.texto||i.id}),el('small',{textContent:`${i.id}, ${i.motivo}, ${(reg[i.ordem]?.decisao||'sem decisão').toLowerCase()}`}));if(k===at)b.setAttribute('aria-current','true');return b;}));}
+function item(){
+  const i=D.itens[at],box=$('#item');if(!i){box.replaceChildren(el('p',{textContent:'Nenhum trecho climático para investigar.'}));return;}
+  const r=reg[i.ordem]??{respostas:{},decisao:'',motivo:''},m=el('div',{className:'m'});
+  for(const[k,l]of[['commitment','Força da promessa'],['specificity','Nível de detalhe'],['sentiment_asymmetry','Tom de oportunidade'],['netzero','Net zero']]){const b=el('i');b.style.setProperty('--v',i.sinais[k]*100+'%');m.append(el('span',{textContent:l}),b,el('span',{textContent:nf(i.sinais[k]*100)+'%'}));}
+  const qs=i.perguntas.map((q,n)=>el('fieldset',{},el('legend',{textContent:q}),...['Sim','Não','Não sei'].map(v=>el('label',{},el('input',{type:'radio',name:'q'+n,checked:r.respostas[q]===v,onchange:()=>{rec(i).respostas[q]=v;keep();}}),' '+v))));
+  const dec=el('select',{id:'dec',onchange:e=>{rec(i).decisao=e.target.value;keep();}},...['','Aprofundar a investigação','Pedir evidências','Encerrar o caso'].map(v=>el('option',{value:v,textContent:v||'Escolha uma decisão',selected:r.decisao===v})));
+  const why=el('textarea',{id:'why',rows:3,value:r.motivo,oninput:e=>{rec(i).motivo=e.target.value;try{localStorage.setItem(KEY,JSON.stringify(reg));}catch{}}});
+  box.replaceChildren(el('h2',{textContent:`${i.id}, escore ${nf(i.escore,1)} de 100`}),el('blockquote',{textContent:i.texto||'Texto não incluído: este item trouxe apenas os sinais.'}),m,el('h3',{textContent:'Por que está aqui'}),el('ul',{},...i.regras.map(x=>el('li',{textContent:`${x.id}. Se ${x.texto} (ativação ${nf(x.ativacao*100)}%)`}))),el('p',{className:'s',textContent:i.motivo==='amostra'?'Entrou na amostra: escore baixo também pode esconder problema.':'Entrou entre os maiores escores.'}),...(i.cortado?[el('p',{textContent:'Texto longo: o fim do trecho pode não ter sido lido pelos modelos.'})]:[]),...qs,el('label',{htmlFor:'dec',textContent:'Decisão humana'}),dec,el('label',{htmlFor:'why',textContent:'Motivo'}),why);
+}
+$('#save').onclick=()=>{
+  const out={documento:D.documento,gerado_em:D.gerado_em,registrado_em:new Date().toISOString(),instrumento:D.instrumento,versao_triagem:D.versao_triagem,decisoes:D.itens.map(i=>({id:i.id,ordem:i.ordem,sha256:i.sha256??null,escore:i.escore,regras:i.regras.map(x=>x.id),motivo_da_fila:i.motivo,...(reg[i.ordem]??{respostas:{},decisao:'',motivo:''})}))};
+  const u=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));el('a',{href:u,download:'decisoes.json'}).click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+};
+list();item();
+</script>
+</body>
+</html>
