@@ -2,7 +2,9 @@
 
 Triagem explicável de textos climáticos corporativos, em um aplicativo interativo em português. O GreenRisk apoia a pesquisa e a fiscalização ambiental: aponta quais parágrafos investigar primeiro e mostra por quê. Ele não decide se houve greenwashing.
 
-Demo: https://idcesares.github.io/greenrisk-hackbrasil/
+[Experimente a demo](https://idcesares.github.io/greenrisk-hackbrasil/) · [Veja um relatório com dados fictícios](https://idcesares.github.io/greenrisk-hackbrasil/exemplo/relatorio.html) · [Rode no seu documento](#use-no-seu-documento)
+
+A demo e os relatórios são em português. A triagem de texto usa o método avaliado em parágrafos em inglês.
 
 ## O percurso
 Um aplicativo em 19 telas curtas, uma ideia por vez, com botões, setas do teclado e cinco capítulos.
@@ -44,8 +46,6 @@ resultado = triar(ler("relatorio.txt"), leituras=20)
 | `--prov` | `prov/*.ttl`: proveniência W3C PROV-O de cada trecho da fila |
 
 Quando nem tudo cabe, a fila dá cerca de 90% das leituras aos maiores escores e 10% (ao menos um trecho, a partir de duas leituras) a uma amostra dos demais, porque escore baixo também pode esconder problema. PDF precisa ser convertido em texto antes. Texto em português é recusado por padrão: o método só foi avaliado em inglês. Parágrafos com menos de 8 palavras são ignorados em `.txt` e `.md`.
-
-Veja um [relatório gerado](https://idcesares.github.io/greenrisk-hackbrasil/exemplo/relatorio.html), com texto fictício.
 
 ## O que é real, calculado e editorial
 | Parte | Origem |
